@@ -36,3 +36,5 @@ results/
 #Media files
 visualization/media/
 visualization/multi_object_visualization/media/
+
+src/solvers/network_solvers/*
