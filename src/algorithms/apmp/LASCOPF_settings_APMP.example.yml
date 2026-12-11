@@ -1,0 +1,50 @@
+# APMP / CVaR keys for LASCOPF_settings.yml
+#
+# Copy the lines you need into a case folder's LASCOPF_settings.yml.  Every key is
+# optional; the value after the colon is the default.  Lists are written [a, b, c].
+# The runner's parser drops anything after " #", so keep a space before comments.
+#
+# Run:  julia --project=. examples/run_reader_generic.jl case=<name> algorithm=apmp
+#       (or put `Algorithm: APMP` below and omit algorithm=)
+
+Algorithm: legacy #APMP selects the risk-averse three-level APMP solver (src/algorithms/apmp)
+
+# Horizon (already read by the runner): Γ_RND and Γ_RSD
+RNDIntervals: 3 #look-ahead intervals that bring line temperatures back below the limit
+RSDIntervals: 3 #further intervals that restore N-1 security for the next outage
+
+# Weather scenarios sc with probabilities pr^sc
+ScenarioProbabilities: [1.0] #e.g. [0.6, 0.3, 0.1]
+ScenarioNames: sc1 #e.g. [mild, normal, heatwave]
+LoadScale: [1.0] #one multiplier per scenario, applied to the look-ahead intervals
+VREScale: [1.0] #one multiplier per scenario for wind/solar availability
+LoadProfile: [] #per-interval load multipliers τ, τ+1, ... (flat if empty)
+HereAndNow: true #forthcoming dispatch shared by all scenarios (false = one per scenario; CVaR then cannot change the dispatch)
+
+# Risk measure (7a): (1 - β)·E[C] + β·CVaR_α[C]
+BetaCVaR: 0.0 #β_CVaR in [0, 1]; 0 = risk-neutral
+AlphaCVaR: 0.05 #α_CVaR = tail probability mass (0.05 = worst 5 % of scenarios)
+PsiMode: dual #dual = exact (7a) by tail-weight decomposition; var / fixed = split Ψ of (10)-(11); grain = Σ_k CVaR(C_k)
+PsiSplit: equal #split modes only: equal (Ψ/K, as in the manuscript) or proportional
+PsiInitial: 0.0 #Ψ for PsiMode fixed, starting value for var
+
+# Contingencies and line temperature (9a)
+ContingencyProbability: 0.01 #prob(c) of each outage; the no-outage case gets the rest
+ContingencyScreening: true #skip flagged lines that cannot be secured (N-1 at τ, N-1-1 at the end of a train)
+ShortTermRatingFactor: 1.2 #short-term (emergency) rating / long-term rating
+AmbientTemperature: 40.0 #ψ_amb, °C
+MaxConductorTemperature: 100.0 #ψ_max, °C (also the equilibrium temperature at the long-term rating)
+ThermalTimeConstant: 15.0 #1/β', minutes
+IntervalMinutes: 5.0 #dispatch interval δt, minutes
+OutageTimeMinutes: 0.0 #ε, when the outage happens inside the forthcoming interval
+EnforceTemperature: true #line-temperature limits on/off
+CostUnits: MW #MW ($/MW²h, $/MWh) or pu (cost curves per unit of power)
+PowerUnits: auto #power columns of the case tables: pu (on the case base), MW, or auto (MW if any load/unit exceeds 20)
+
+# Solver
+APMPLevel2: app #app = second APP layer inside SCOPF grains; joint = one model per grain
+APMPInnerSolver: direct #direct = JuMP/Ipopt per sub-problem; pmp = ADMM proximal message passing over devices
+APMPMaxIterations: 3000 #Level-1 APP iterations
+APMPTolerance: 0.01 #MW, consensus mismatch and step
+APMPGamma: 0.0 #γ₀ (0 = automatic, median 2·c2)
+APMPThreaded: false #solve the grains of an iteration on Julia threads (start julia with -t N)

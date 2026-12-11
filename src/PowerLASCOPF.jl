@@ -135,6 +135,30 @@ include("io/readers/read_inputs_and_parse.jl")
 include("io/readers/make_lanl_ansi_pm_compatible.jl")
 include("io/readers/make_nrel_sienna_compatible.jl")
 
+# ===== RISK-AVERSE LASCOPF: CVaR + THREE-LEVEL APMP (manuscript Sections III–VI) =====
+# Self-contained submodule (JuMP + Ipopt only), so it can also be loaded on its own by
+# tests and Distributed workers: include("src/algorithms/apmp/APMP.jl").
+#   Level 1 APP across coarse grains, Level 2 APP inside SCOPF grains, Level 3 ADMM-PMP.
+# Selected in the generic runner with `Algorithm: APMP` (LASCOPF_settings.yml) or
+# `algorithm=apmp` on the command line; see examples/run_reader.jl:execute_simulation.
+include("algorithms/apmp/APMP.jl")
+using .APMP: run_apmp, run_apmp_case, apmp_results_dict, solve_centralized, APMPConfig, APMPResult,
+             LASCOPFData, ThermalParams, WeatherScenarioSet, single_weather_scenario, CVaRSettings,
+             expected_cost, value_at_risk, conditional_value_at_risk, risk_adjusted_cost,
+             lascopf_data_from_tables, lascopf_data_from_powermodels, apmp_settings, paper_five_bus,
+             forthcoming_dispatch, evaluate_temperatures
+export APMP, run_apmp, run_apmp_case, apmp_results_dict, solve_centralized, APMPConfig, APMPResult
+export LASCOPFData, ThermalParams, WeatherScenarioSet, single_weather_scenario, CVaRSettings
+export expected_cost, value_at_risk, conditional_value_at_risk, risk_adjusted_cost
+export lascopf_data_from_tables, lascopf_data_from_powermodels, apmp_settings, paper_five_bus
+export forthcoming_dispatch, evaluate_temperatures
+# APMP on the PowerLASCOPFSystem objects (Extended*Cost, LineSolverBase) and the
+# laptop / cluster execution profile
+include("algorithms/apmp/apmp_system_bridge.jl")
+using .APMP: apmp_setup_workers, apmp_levels!, apmp_execution_profile
+export lascopf_data_from_system, sync_line_solvers!, apply_apmp_results!, run_apmp_system, APMPSystemMap
+export apmp_setup_workers, apmp_levels!, apmp_execution_profile, sienna_cost_coefficients
+
 # ===== POWERLASCOPF PSY.SYSTEM EXTENSION =====
 # Export PSY functions for convenience
 export System, get_name, get_base_power, add_component!

@@ -71,8 +71,8 @@ function solve_linesolver_direct!(model::JuMP.Model,
     One = repeat([1.0], m.cont_count, (m.RND_int-1))
     
     # Decision Variables
-    @variable(model, 0 <= Pt_line <= m.Pt_max) # Line real power flow
-    @variable(model, 0 <= PtNext[1:m.cont_count, 1:(m.RND_int-1)] <= m.Pt_max) # Line flow in next intervals
+    @variable(model, -m.Pt_max <= Pt_line <= m.Pt_max) # Line real power flow (signed)
+    @variable(model, -m.Pt_max <= PtNext[1:m.cont_count, 1:(m.RND_int-1)] <= m.Pt_max) # Line flow in next intervals
     
     # Flow constraints
     @constraint(model, flow_upper[i=1:m.cont_count, j=1:(m.RND_int-1)], 
@@ -80,16 +80,12 @@ function solve_linesolver_direct!(model::JuMP.Model,
     @constraint(model, flow_lower[i=1:m.cont_count, j=1:(m.RND_int-1)], 
                 PtNext[i,j] >= -m.Pt_max)
     
-    # Temperature constraints
+    # Temperature constraints (eq. 9a, line_temperature.jl): checkpoint ω sees the
+    # current flow and the look-ahead flows of intervals 1 … ω − 1
     for contInd in 1:m.cont_count
-        for omega in 1:m.RND_int
-            thermal_term = (m.alpha_factor/m.beta_factor) * 
-                          sum(m.E_temp_coeff[k, omega] * (PtNext[contInd, j])^2 
-                              for j in 1:min(m.RND_int-omega, m.RND_int-1) 
-                              for k in 1:m.RND_int if j >= 1 && k <= size(m.E_temp_coeff, 1))
-            @constraint(model, 
-                       m.E_coeff[omega]*m.temp_init + (1-m.E_coeff[omega])*m.temp_amb + thermal_term <= m.max_temp)
-        end
+        add_line_temperature_constraints!(model, m.E_coeff, m.E_temp_coeff, m.alpha_factor / m.beta_factor,
+                                          m.temp_init, m.temp_amb, m.max_temp,
+                                          Pt_line, Pt_line, [PtNext[contInd, j] for j in 1:(m.RND_int - 1)])
     end
     
     # Objective function - quadratic with APP terms
@@ -196,8 +192,8 @@ function solve_linesolver_preallocated!(container::PSI.OptimizationContainer,
         @warn "PSI variable container setup failed, falling back to direct variable creation: $e"
         
         # Fallback to direct variable creation
-        @variable(model, 0 <= Pt_line <= m.Pt_max)
-        @variable(model, 0 <= PtNext[1:m.cont_count, 1:(m.RND_int-1)] <= m.Pt_max)
+        @variable(model, -m.Pt_max <= Pt_line <= m.Pt_max)
+        @variable(model, -m.Pt_max <= PtNext[1:m.cont_count, 1:(m.RND_int-1)] <= m.Pt_max)
         
         # Use these variables directly
         pt_line_vars = Pt_line
@@ -243,16 +239,12 @@ function solve_linesolver_preallocated!(container::PSI.OptimizationContainer,
             @constraint(model, [i=1:m.cont_count, j=1:(m.RND_int-1)], 
                        pt_next_vars[i,j] >= -m.Pt_max)
             
-            # Temperature constraints with proper variable scope
+            # Temperature constraints (eq. 9a, line_temperature.jl)
             for contInd in 1:m.cont_count
-                for omega in 1:m.RND_int
-                    thermal_term = (m.alpha_factor/m.beta_factor) * 
-                                  sum(m.E_temp_coeff[k, omega] * (pt_next_vars[contInd, j])^2 
-                                      for j in 1:min(m.RND_int-omega, m.RND_int-1) 
-                                      for k in 1:m.RND_int if j >= 1 && k <= size(m.E_temp_coeff, 1))
-                    @constraint(model, 
-                               m.E_coeff[omega]*m.temp_init + (1-m.E_coeff[omega])*m.temp_amb + thermal_term <= m.max_temp)
-                end
+                add_line_temperature_constraints!(model, m.E_coeff, m.E_temp_coeff, m.alpha_factor / m.beta_factor,
+                                                  m.temp_init, m.temp_amb, m.max_temp,
+                                                  pt_line_vars, pt_line_vars,
+                                                  [pt_next_vars[contInd, j] for j in 1:(m.RND_int - 1)])
             end
         else
             # Handle PSI variable containers

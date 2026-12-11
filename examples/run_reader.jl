@@ -116,6 +116,17 @@ catch e
     @warn "To enable full solver support, uncomment the PowerLASCOPF source block above."
 end
 
+# ── Risk-averse APMP solver (src/algorithms/apmp) ──────────────────────────
+# PowerLASCOPF.APMP when the package source is loaded (data_reader_generic.jl does
+# this); otherwise the module is loaded on its own, since it needs only JuMP and Ipopt.
+if !@isdefined(_APMP_MODULE)
+    const _APMP_MODULE = if isdefined(Main, :PowerLASCOPF) && isdefined(Main.PowerLASCOPF, :APMP)
+        Main.PowerLASCOPF.APMP
+    else
+        include(joinpath(@__DIR__, "..", "src", "algorithms", "apmp", "APMP.jl"))
+    end
+end
+
 # ============================================================================
 # STEP 4: SIMPLE ARGUMENT PARSER (legacy standalone mode)
 # Used when run_reader.jl is invoked directly (julia run_reader.jl).
@@ -704,6 +715,70 @@ function run_simulation(args::Dict)
 end
 
 """
+    execute_apmp_simulation(case_name, system_data, config) -> Dict
+
+Risk-averse LASCOPF (manuscript Sections III–VI, eqs. 6–13) by the three-level APMP
+solver in src/algorithms/apmp:
+  Level 1  APP across coarse grains (forthcoming interval × contingency trains)
+  Level 2  APP across the base/contingency sub-problems of each SCOPF grain
+  Level 3  ADMM proximal message passing across devices (`APMPInnerSolver: pmp`)
+with the CVaR objective (7a) and the line-temperature limits (9a).
+
+Data: the PowerLASCOPFSystem `system` built by run_case (Nodes, transmissionLines with
+their LineSolverBase, Extended* generators with their Sienna/Extended costs, Loads), via
+`PowerLASCOPF.run_apmp_system`; the line solvers are synced to the temperature model and
+the dispatch / flows are written back into the objects.  Without a system: the
+DataFrames in `system_data` (SAHAR / legacy CSV or JSON, RTS-GMLC), or for PSS/E RAW and
+MATPOWER cases the network file in `config["network_file"]`, parsed by PowerModels.
+Execution profile (`APMPLevels`, `APMPParallel`, `APMPWorkers`): 2 levels, serial or
+threaded on a laptop; 3 levels on Distributed workers on a cluster.  Options: `config["settings"]` (LASCOPF_settings.yml, keys listed in
+`APMP.apmp_settings`), `config["contingencies"]`, `"rnd_intervals"`, `"rsd_intervals"`.
+The legacy `iterations=` limit does not apply; APMP uses `APMPMaxIterations`.
+"""
+function execute_apmp_simulation(case_name::String, system_data::Dict, config::Dict; system = nothing)
+    println("  Algorithm: APMP — CVaR risk-averse, line-temperature-constrained LASCOPF")
+    settings = get(config, "settings", Dict{String, Any}())
+    if system !== nothing && isdefined(Main, :PowerLASCOPF) && system isa Main.PowerLASCOPF.PowerLASCOPFSystem
+        out, _, _ = Main.PowerLASCOPF.run_apmp_system(system;
+            settings        = settings,
+            n_contingencies = Int(get(config, "contingencies", 2)),
+            gamma_rnd       = Int(get(config, "rnd_intervals", 3)),
+            gamma_rsd       = Int(get(config, "rsd_intervals", 3)),
+            case_name       = case_name,
+            verbose         = true)
+        risk = out["apmp"]["risk"]
+        @printf("  ✓ Status: %s after %d APP iterations (%.1f s)\n", out["status"], out["iterations"], out["solve_time"])
+        @printf("  ✓ E[C] = %.4f   VaR = %.4f   CVaR = %.4f   objective (7a) = %.4f\n",
+                risk["expected_cost"], risk["VaR"], risk["CVaR"], risk["risk_objective_7a"])
+        return out
+    end
+    system === nothing || println("  (the system object is not a PowerLASCOPFSystem: APMP reads the tables instead)")
+    source = system_data
+    if get(config, "file_format", :unknown) in (:psse_raw, :matpower)
+        nf = String(get(config, "network_file", ""))
+        isfile(nf) || error("APMP: network file not found: '$nf'")
+        isdefined(Main, :PowerLASCOPF) ||
+            error("APMP on PSS/E RAW or MATPOWER files needs PowerModels (load the PowerLASCOPF source)")
+        pm = Main.PowerLASCOPF._PMod
+        pm.silence()
+        println("  Parsing network file with PowerModels: $nf")
+        source = pm.parse_file(nf)
+    end
+    out, _ = _APMP_MODULE.run_apmp_case(source;
+        settings        = settings,
+        n_contingencies = Int(get(config, "contingencies", 2)),
+        gamma_rnd       = Int(get(config, "rnd_intervals", 3)),
+        gamma_rsd       = Int(get(config, "rsd_intervals", 3)),
+        case_name       = case_name,
+        verbose         = true)
+    risk = out["apmp"]["risk"]
+    @printf("  ✓ Status: %s after %d APP iterations (%.1f s)\n", out["status"], out["iterations"], out["solve_time"])
+    @printf("  ✓ E[C] = %.4f   VaR = %.4f   CVaR = %.4f   objective (7a) = %.4f\n",
+            risk["expected_cost"], risk["VaR"], risk["CVaR"], risk["risk_objective_7a"])
+    return out
+end
+
+"""
     execute_simulation(case_name::String, system, system_data::Dict, config::Dict)
 
 Execute a PowerLASCOPF simulation with the provided system and configuration.
@@ -746,6 +821,14 @@ function execute_simulation(
     dummy_interval    = get(config, "dummy_interval", true) # include GenFirstBaseIntervalDZ?
     verbose           = get(config, "verbose",        false)
     solver_choice     = get(config, "solver",         "ipopt")
+
+    # ── APMP PATH: risk-averse, line-temperature-constrained LASCOPF ─────────
+    # Selected by `Algorithm: APMP` in LASCOPF_settings.yml or `algorithm=apmp` on
+    # the command line.  Runs on the PowerLASCOPFSystem objects when they were built
+    # (otherwise on the tables, or the .raw/.m file); no SuperNetwork objects needed.
+    if lowercase(strip(string(get(config, "algorithm", "legacy")))) == "apmp"
+        return execute_apmp_simulation(case_name, system_data, config; system = system)
+    end
 
     # ── PRIMARY PATH: APP outer loop over pre-built SuperNetworks ────────────
     # Preferred when Phase 2.5.1 successfully constructed a Vector{SuperNetwork}.

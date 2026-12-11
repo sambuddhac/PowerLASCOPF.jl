@@ -210,6 +210,7 @@ function parse_arguments()
         "verbose" => false,
         "contingencies" => 2,
         "rnd_intervals" => 6,
+        "algorithm" => "",  # "" = LASCOPF_settings.yml `Algorithm` (default legacy); "apmp"
         "command" => ""  # Special commands: list, help, all
     )
     
@@ -241,13 +242,15 @@ function parse_arguments()
         elseif key == "tolerance"
             args["tolerance"] = parse(Float64, value)
         elseif key == "output"
-            args["output"] = value
+            args["output"] = String(value)
         elseif key == "verbose"
             args["verbose"] = lowercase(value) in ["true", "1", "yes"]
         elseif key == "contingencies"
             args["contingencies"] = parse(Int, value)
         elseif key == "rnd_intervals"
             args["rnd_intervals"] = parse(Int, value)
+        elseif key == "algorithm"
+            args["algorithm"] = lowercase(value)
         end
     end
     
@@ -485,7 +488,8 @@ function run_case(case_name::AbstractString;
                   tolerance::Float64=1e-3,
                   verbose::Bool=false,
                   contingencies::Int=2,
-                  output::String="")
+                  output::String="",
+                  algorithm::String="")
     
     # Convert to String if needed
     case_name = String(case_name)
@@ -514,6 +518,9 @@ function run_case(case_name::AbstractString;
     println("  Contingencies:  $contingencies")
     println("  Output File:    $output")
     println("  Verbose:        $verbose")
+    if !isempty(algorithm)
+        println("  Algorithm:      $algorithm")
+    end
     
     # ========================================================================
     # PHASE 2: DATA LOADING
@@ -550,8 +557,16 @@ function run_case(case_name::AbstractString;
     rnd_intervals   = Int(get(settings, "RNDIntervals", 3))
     rsd_intervals   = Int(get(settings, "RSDIntervals", 3))
 
+    # Solver selection: command line `algorithm=` overrides `Algorithm:` in the settings
+    algorithm_sel = lowercase(strip(string(isempty(algorithm) ? get(settings, "Algorithm", "legacy") : algorithm)))
+    use_apmp      = algorithm_sel == "apmp"
+
     try
-        if file_fmt in (:psse_raw, :matpower)
+        if use_apmp && file_fmt in (:psse_raw, :matpower)
+            # APMP reads PSS/E RAW / MATPOWER files through PowerModels in
+            # execute_apmp_simulation; for the CSV formats it runs on the PowerLASCOPFSystem.
+            println("  Algorithm APMP: the network file is read by PowerModels; skipping PowerLASCOPFSystem construction.")
+        elseif file_fmt in (:psse_raw, :matpower)
             # --- B8 path: PSY.System → powerlascopf_from_psy_system! ---
             network_file = data[:network_file]
             println("  Loading PSY.System from: $network_file")
@@ -668,7 +683,9 @@ function run_case(case_name::AbstractString;
     # always reflects what was actually built into the system (including any
     # ContingencyMarked selections from the CSV), not just the CLI contingencies param.
     supernetworks = PowerLASCOPF.SuperNetwork[]
-    if lascopf_system !== nothing && system_result !== nothing
+    if use_apmp
+        println("  Algorithm APMP: the coarse grains replace the SuperNetwork/Network objects; not building them.")
+    elseif lascopf_system !== nothing && system_result !== nothing
         println("  - Building Supernetwork and Network objects...")
         supernetworks = create_supernetwork(
             lascopf_system,
@@ -724,8 +741,13 @@ function run_case(case_name::AbstractString;
         "rho_tuning"     => Int(get(settings, "setRhoTuning",    3)),
         "dummy_interval" => Bool(Int(get(settings, "dummyIntervalChoice", 1))),
         "verbose"        => verbose,
-        "solver"         => "ipopt"
+        "solver"         => "ipopt",
+        "algorithm"      => algorithm_sel,               # "apmp" → execute_apmp_simulation
+        "settings"       => settings,                    # APMP / CVaR / weather keys
+        "file_format"    => file_fmt,
+        "network_file"   => get(data, :network_file, "")
     )
+    apmp_detail = nothing
 
     # Call execute_simulation from run_reader.jl, passing the real system and supernetworks if built (B12)
     try
@@ -734,7 +756,8 @@ function run_case(case_name::AbstractString;
         # Update results structure with simulation outcomes
         results.status = simulation_results["status"]
         results.iterations = simulation_results["iterations"]
-        results.final_residual = 0.0  # Placeholder
+        results.final_residual = Float64(get(simulation_results, "final_residual", 0.0))
+        apmp_detail = get(simulation_results, "apmp", nothing)
         results.total_cost = simulation_results["objective_value"]
         results.converged = (simulation_results["status"] == "FEASIBLE")
         
@@ -878,6 +901,9 @@ function run_case(case_name::AbstractString;
         "generator_dispatch" => results.generator_dispatch,
         "line_flows" => results.line_flows
     )
+    if apmp_detail !== nothing
+        results_dict["apmp"] = apmp_detail      # risk measures, grains, temperatures
+    end
     
     open(output_path, "w") do f
         JSON3.pretty(f, results_dict)
@@ -1355,6 +1381,8 @@ function main()
         println("  tolerance=T   Convergence tolerance (default: 1e-3)")
         println("  verbose=bool  Enable verbose output (default: false)")
         println("  output=<file> Output filename (default: <case>_lascopf_results.json)")
+        println("  algorithm=apmp  Risk-averse three-level APMP solver with CVaR")
+        println("                  (default: `Algorithm:` in LASCOPF_settings.yml, else legacy)")
         println("\nExamples:")
         println("  julia run_reader_generic.jl                    # Interactive mode")
         println("  julia run_reader_generic.jl case=5bus")
@@ -1390,7 +1418,8 @@ function main()
         tolerance = args["tolerance"],
         verbose = args["verbose"],
         contingencies = args["contingencies"],
-        output = args["output"]
+        output = args["output"],
+        algorithm = args["algorithm"]
     )
 end
 

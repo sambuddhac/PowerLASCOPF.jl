@@ -863,8 +863,9 @@ function read_lascopf_settings(case_path::String)
         key  = String(m.captures[1])
         vstr = strip(String(m.captures[2]))
         # Try Int → Float64 → String
-        val = try parse(Int, vstr) catch
-              try parse(Float64, vstr) catch vstr end end
+        # (`try … catch vstr end` would bind the exception to `vstr` and give `nothing`
+        # for every text value, e.g. `Algorithm: APMP`)
+        val = something(tryparse(Int, vstr), tryparse(Float64, vstr), String(vstr))
         settings[key] = val
     end
     log_success("Loaded LASCOPF settings from: $settings_file")

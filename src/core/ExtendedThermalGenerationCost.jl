@@ -79,13 +79,10 @@ end
 Build the complete thermal cost expression including variable, fixed, startup, shutdown costs and regularization.
 """
 function build_thermal_cost_expression(cost::ExtendedThermalGenerationCost, Pg, commitment_var, args...)
-    # Core thermal cost (quadratic + linear + fixed)
-    variable_cost = get_variable(cost)
-    if isa(variable_cost, PSY.QuadraticCurve)
-        core_cost = variable_cost.quadratic_term * Pg^2 + variable_cost.linear_term * Pg + variable_cost.constant_term
-    else
-        core_cost = variable_cost * Pg
-    end
+    # Core thermal cost (quadratic + linear + constant) from the Sienna cost core: CostCurve
+    # or FuelCurve (× fuel price) plus VOM, in $/h with Pg in MW (see sienna_cost_coefficients)
+    c2, c1, c0 = sienna_cost_coefficients(cost.thermal_cost_core; include_fixed = false)
+    core_cost = c2 * Pg^2 + c1 * Pg + c0
     
     # Fixed cost (when committed)
     core_cost += PSY.get_fixed(cost.thermal_cost_core) * commitment_var

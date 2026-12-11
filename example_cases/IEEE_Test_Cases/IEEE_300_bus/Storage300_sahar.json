@@ -25,8 +25,8 @@
     "EnergySurplusCost": null
   },
   {
-    "StorageName": "Battery_Bus28",
-    "BusNumber": 28,
+    "StorageName": "Battery_Bus34",
+    "BusNumber": 34,
     "StorageType": "EnergyReservoirStorage",
     "PrimeMover": "BA",
     "Available": true,
@@ -350,8 +350,8 @@
     "EnergySurplusCost": null
   },
   {
-    "StorageName": "Battery_Bus260",
-    "BusNumber": 260,
+    "StorageName": "Battery_Bus7061",
+    "BusNumber": 7061,
     "StorageType": "EnergyReservoirStorage",
     "PrimeMover": "BA",
     "Available": true,
@@ -375,8 +375,8 @@
     "EnergySurplusCost": 36.6
   },
   {
-    "StorageName": "Battery_Bus285",
-    "BusNumber": 285,
+    "StorageName": "Battery_Bus9036",
+    "BusNumber": 9036,
     "StorageType": "EnergyReservoirStorage",
     "PrimeMover": "BA",
     "Available": true,

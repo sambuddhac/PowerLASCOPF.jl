@@ -15,8 +15,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Wind_Bus18",
-    "BusNumber": 18,
+    "GeneratorName": "Wind_Bus19",
+    "BusNumber": 19,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -30,8 +30,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Wind_Bus32",
-    "BusNumber": 32,
+    "GeneratorName": "Wind_Bus38",
+    "BusNumber": 38,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -60,8 +60,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Wind_Bus65",
-    "BusNumber": 65,
+    "GeneratorName": "Wind_Bus78_2",
+    "BusNumber": 78,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -90,8 +90,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Wind_Bus95",
-    "BusNumber": 95,
+    "GeneratorName": "Wind_Bus116",
+    "BusNumber": 116,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -240,8 +240,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Wind_Bus258",
-    "BusNumber": 258,
+    "GeneratorName": "Wind_Bus7055",
+    "BusNumber": 7055,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -255,8 +255,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Wind_Bus272",
-    "BusNumber": 272,
+    "GeneratorName": "Wind_Bus9007",
+    "BusNumber": 9007,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -270,8 +270,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Wind_Bus285",
-    "BusNumber": 285,
+    "GeneratorName": "Wind_Bus9036",
+    "BusNumber": 9036,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -285,8 +285,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Wind_Bus296",
-    "BusNumber": 296,
+    "GeneratorName": "Wind_Bus9055",
+    "BusNumber": 9055,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -510,8 +510,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Solar_Bus265",
-    "BusNumber": 265,
+    "GeneratorName": "Solar_Bus7166",
+    "BusNumber": 7166,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -525,8 +525,8 @@
     "BasePower": 100.0
   },
   {
-    "GeneratorName": "Solar_Bus290",
-    "BusNumber": 290,
+    "GeneratorName": "Solar_Bus9043",
+    "BusNumber": 9043,
     "GeneratorType": "RenewableDispatch",
     "Available": true,
     "ActivePower": 0.0,

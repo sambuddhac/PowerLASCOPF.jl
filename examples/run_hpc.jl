@@ -16,8 +16,8 @@
 # distributed path in execute_simulation.
 #
 # The three tiers (described in run_lascopf_hpc.jl):
-#   Tier 1 – pmap over contingency scenario groups     (Slurm nodes)
-#   Tier 2 – Threads.@spawn over intervals per group   (node cores)
+#   Tier 1 – pmap over look-ahead dispatch intervals/post-contingency scenario groups     (Slurm nodes)
+#   Tier 2 – Threads.@spawn over contingency scenarios within each look-ahead dispatch/post-contingency scenario grain   (node cores)
 #   Tier 3 – Threads.@threads over generator subproblems (already in admm_app_solver.jl)
 
 using Pkg

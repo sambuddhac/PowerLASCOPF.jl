@@ -85,6 +85,14 @@ get_resistance(transline::transmissionLine) = PSY.get_r(transline.transl_type)
 get_flow_limit(transline::transmissionLine) = PSY.get_rate(transline.transl_type)
 get_available(transline::transmissionLine) = PSY.get_available(transline.transl_type)
 
+# A two-terminal HVDC link (PSY 4: TwoTerminalHVDCLine, PSY 3: HVDCLine) has no series
+# reactance: it adds no susceptance to the AC network (1/x = 0 in set_t_conn!) and its
+# flow is set by the converters, within the from-end active power limits.
+const _PSY_HVDC_LINE = isdefined(PSY, :TwoTerminalHVDCLine) ? PSY.TwoTerminalHVDCLine : getfield(PSY, :HVDCLine)
+get_reactance(transline::transmissionLine{<:_PSY_HVDC_LINE}) = Inf
+get_resistance(transline::transmissionLine{<:_PSY_HVDC_LINE}) = 0.0
+get_flow_limit(transline::transmissionLine{<:_PSY_HVDC_LINE}) = PSY.get_active_power_limits_from(transline.transl_type).max
+
 # Legacy accessor function (for compatibility)
 getReactance(transline::transmissionLine) = get_reactance(transline)
 

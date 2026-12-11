@@ -8,7 +8,7 @@
     "Reactance": 0.0575,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 138.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -22,7 +22,7 @@
     "Reactance": 0.1652,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 152.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -36,7 +36,7 @@
     "Reactance": 0.1737,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 139.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -50,7 +50,7 @@
     "Reactance": 0.1983,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 144.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -64,7 +64,7 @@
     "Reactance": 0.1763,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 139.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -78,7 +78,7 @@
     "Reactance": 0.0379,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 135.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -92,7 +92,7 @@
     "Reactance": 0.0414,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 148.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -106,7 +106,7 @@
     "Reactance": 0.256,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 115.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -120,7 +120,7 @@
     "Reactance": 0.116,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 127.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 1
@@ -134,7 +134,7 @@
     "Reactance": 0.082,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 140.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -148,7 +148,7 @@
     "Reactance": 0.042,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 148.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -162,7 +162,7 @@
     "Reactance": 0.208,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 142.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -176,7 +176,7 @@
     "Reactance": 0.556,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 53.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -190,7 +190,7 @@
     "Reactance": 0.0599,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 149.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 1
@@ -204,7 +204,7 @@
     "Reactance": 0.2,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 140.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -218,7 +218,7 @@
     "Reactance": 0.11,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 267.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -232,7 +232,7 @@
     "Reactance": 0.208,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 142.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -246,7 +246,7 @@
     "Reactance": 0.0845,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 33.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -260,7 +260,7 @@
     "Reactance": 0.209,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 30.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -274,7 +274,7 @@
     "Reactance": 0.0749,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 30.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 1
@@ -288,7 +288,7 @@
     "Reactance": 0.1499,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 29.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -302,7 +302,7 @@
     "Reactance": 0.14,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 210.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -316,7 +316,7 @@
     "Reactance": 0.2559,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 29.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -330,7 +330,7 @@
     "Reactance": 0.1304,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 29.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -344,7 +344,7 @@
     "Reactance": 0.1987,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 30.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 1
@@ -358,7 +358,7 @@
     "Reactance": 0.1997,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 20.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -372,7 +372,7 @@
     "Reactance": 0.2185,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 29.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -386,7 +386,7 @@
     "Reactance": 0.202,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 29.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -400,7 +400,7 @@
     "Reactance": 0.1923,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 38.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -414,7 +414,7 @@
     "Reactance": 0.1292,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 29.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -428,7 +428,7 @@
     "Reactance": 0.068,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 29.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -442,7 +442,7 @@
     "Reactance": 0.0236,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 29.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -456,7 +456,7 @@
     "Reactance": 0.179,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 26.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -470,7 +470,7 @@
     "Reactance": 0.27,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 29.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -484,7 +484,7 @@
     "Reactance": 0.3292,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 27.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -498,7 +498,7 @@
     "Reactance": 0.38,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 25.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -512,7 +512,7 @@
     "Reactance": 0.2087,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 28.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -526,7 +526,7 @@
     "Reactance": 0.396,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 75.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -540,7 +540,7 @@
     "Reactance": 0.4153,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 28.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -554,7 +554,7 @@
     "Reactance": 0.6027,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 28.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0
@@ -568,7 +568,7 @@
     "Reactance": 0.4533,
     "Susceptance_from": 0.0,
     "Susceptance_to": 0.0,
-    "RateLimit": 10000.0,
+    "RateLimit": 28.0,
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 0

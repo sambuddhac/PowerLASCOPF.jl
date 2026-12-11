@@ -7,17 +7,17 @@
 #   Tier 3: same thread pool, Threads.@threads over generator subproblems
 #
 # Resource sizing guidelines
-#   --nodes:            n_cont + 2  (one per contingency group + base group + 1 master)
+#   --nodes:            ((n_cont + 1)*(RND+RSD_dispatch_intervals))+1  (RND+RSD number of nodes per (contingency group + base group) + 1 master)
 #                       Round up to the next available node count if needed.
-#   --ntasks-per-node:  1           (one Julia process per node; Tier 1 granularity)
-#   --cpus-per-task:    match available cores (16, 32, 64, …)
+#   --ntasks-per-node:  1 (one Julia process per node; Tier 1 granularity)
+#   --cpus-per-task:    64 match available cores (16, 32, 64, …)
 #   --mem:              ≥ 8 GB per process for mid-size cases (e.g., 14–57 bus)
 #                       ≥ 64 GB per process for large cases (RTS-GMLC, ACTIVSg)
 #
 # Edit the SBATCH lines and CASE / extra arguments below for your run.
 
 #SBATCH --job-name=PowerLASCOPF
-#SBATCH --nodes=5                  # 1 master + 4 contingency-group workers
+#SBATCH --nodes=31                 # 1 master + 30 contingency-group workers
 #SBATCH --ntasks-per-node=1        # 1 Julia process per node
 #SBATCH --cpus-per-task=16         # threads per process (Tier 2 + Tier 3)
 #SBATCH --mem=32G                  # memory per node

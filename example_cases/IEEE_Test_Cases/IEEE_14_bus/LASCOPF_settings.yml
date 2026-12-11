@@ -1,0 +1,53 @@
+# LASCOPF settings, IEEE 14-bus SAHAR case (read by example_cases/data_reader_generic.jl:
+# one "Key: value" per line, text after " #" is a comment).
+
+# ── Legacy APP/ADMM-PMP path (algorithm=legacy on the command line) ───────────────
+contSolverAccuracy: 0 #1 exhaustive contingency solver, 0 simpler one
+solverChoice: 1 #1 GUROBI-APMP, 2 CVXGEN-APMP, 3 GUROBI APP coarse grained, 4 centralized
+nextChoice: 1 #ramping constraint to the next interval for the last interval (1 yes)
+setRhoTuning: 3 #ADMM rho tuning mode
+dummyIntervalChoice: 1 #dummy interval at the start (1 yes)
+RNDIntervals: 2 #look-ahead intervals to bring post-contingency flows back within the normal rating
+RSDIntervals: 1 #further intervals to be secure against the next contingency
+
+# ── Risk-averse APMP solver (src/algorithms/apmp) ─────────────────────────────────
+Algorithm: APMP #APMP or legacy; algorithm= on the command line overrides it
+PowerUnits: auto #the power columns of this case are per unit on 100 MVA
+
+# Execution: laptop → 2 levels (APP over grains and N-1 copies, Ipopt per copy), serial
+# (or threads with julia -t N); cluster (Slurm job or worker processes) → 3 levels
+# (… + ADMM-PMP over devices) with the grains on Distributed workers.
+APMPLevels: auto #auto, 1, 2 or 3
+APMPParallel: auto #auto, serial, threads or distributed
+APMPWorkers: 0 #distributed workers; 0 = Slurm tasks - 1, or half the cores
+APMPMaxIterations: 3000
+APMPTolerance: 0.01 #MW, consensus mismatch and step
+APMPPMPMaxIterations: 50000 #Level 3 (ADMM-PMP): steps before a sub-problem switches to Ipopt for the rest of the run
+
+# Weather scenarios for the look-ahead intervals (the forthcoming dispatch is here-and-now)
+ScenarioNames: [normal, hot, heatwave]
+ScenarioProbabilities: [0.6, 0.3, 0.1]
+LoadScale: [1.0, 1.04, 1.08]
+VREScale: [1.0, 0.8, 0.6]
+HereAndNow: true
+
+# CVaR: objective (1 - beta)·E[C] + beta·CVaR_alpha
+BetaCVaR: 0.5
+AlphaCVaR: 0.2
+PsiMode: dual
+
+# Demand: PL arrays (nominal × hourly shape) from this hour on, interpolated to 5-min intervals
+LoadHour: 18
+
+# Contingencies (lines with ContingencyMarked = 1, first n that can be secured)
+ContingencyProbability: 0.01
+ContingencyScreening: true
+ShortTermRatingFactor: 1.2 #emergency rating / normal rating
+
+# Conductor temperature (eq. 9a), °C and minutes
+AmbientTemperature: 40.0
+MaxConductorTemperature: 100.0
+ThermalTimeConstant: 15.0
+IntervalMinutes: 5.0
+OutageTimeMinutes: 0.0
+EnforceTemperature: true

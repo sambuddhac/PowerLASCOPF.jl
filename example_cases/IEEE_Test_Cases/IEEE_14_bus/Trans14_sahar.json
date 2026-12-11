@@ -224,5 +224,61 @@
     "AngleLimit_min": -0.7,
     "AngleLimit_max": 0.7,
     "ContingencyMarked": 1
+  },
+  {
+    "LineName": "Line17",
+    "LineType": "AC",
+    "fromNode": 4,
+    "toNode": 7,
+    "Resistance": 0.0,
+    "Reactance": 0.20912,
+    "Susceptance_from": 0.0,
+    "Susceptance_to": 0.0,
+    "RateLimit": 25.434,
+    "AngleLimit_min": -0.7,
+    "AngleLimit_max": 0.7,
+    "ContingencyMarked": 1
+  },
+  {
+    "LineName": "Line18",
+    "LineType": "AC",
+    "fromNode": 4,
+    "toNode": 9,
+    "Resistance": 0.0,
+    "Reactance": 0.55618,
+    "Susceptance_from": 0.0,
+    "Susceptance_to": 0.0,
+    "RateLimit": 25.434,
+    "AngleLimit_min": -0.7,
+    "AngleLimit_max": 0.7,
+    "ContingencyMarked": 1
+  },
+  {
+    "LineName": "Line19",
+    "LineType": "AC",
+    "fromNode": 5,
+    "toNode": 6,
+    "Resistance": 0.0,
+    "Reactance": 0.25202,
+    "Susceptance_from": 0.0,
+    "Susceptance_to": 0.0,
+    "RateLimit": 25.434,
+    "AngleLimit_min": -0.7,
+    "AngleLimit_max": 0.7,
+    "ContingencyMarked": 1
+  },
+  {
+    "LineName": "Line20",
+    "LineType": "AC",
+    "fromNode": 7,
+    "toNode": 8,
+    "Resistance": 0.0,
+    "Reactance": 0.17615,
+    "Susceptance_from": 0.0,
+    "Susceptance_to": 0.0,
+    "RateLimit": 25.434,
+    "AngleLimit_min": -0.7,
+    "AngleLimit_max": 0.7,
+    "ContingencyMarked": 1
   }
 ]

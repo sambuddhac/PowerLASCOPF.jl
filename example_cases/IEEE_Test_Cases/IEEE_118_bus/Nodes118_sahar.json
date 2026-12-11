@@ -40,6 +40,16 @@
     "BaseVoltage": 138.0
   },
   {
+    "BusNumber": 5,
+    "BusName": "Bus5",
+    "BusType": "PQ",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
     "BusNumber": 6,
     "BusName": "Bus6",
     "BusType": "PV",
@@ -63,6 +73,16 @@
     "BusNumber": 8,
     "BusName": "Bus8",
     "BusType": "PV",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
+    "BusNumber": 9,
+    "BusName": "Bus9",
+    "BusType": "PQ",
     "Angle": 0,
     "Voltage": 1.0,
     "VoltageMin": 0.95,
@@ -270,6 +290,16 @@
     "BaseVoltage": 138.0
   },
   {
+    "BusNumber": 30,
+    "BusName": "Bus30",
+    "BusType": "PQ",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
     "BusNumber": 31,
     "BusName": "Bus31",
     "BusType": "PV",
@@ -323,6 +353,26 @@
     "BusNumber": 36,
     "BusName": "Bus36",
     "BusType": "PV",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
+    "BusNumber": 37,
+    "BusName": "Bus37",
+    "BusType": "PQ",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
+    "BusNumber": 38,
+    "BusName": "Bus38",
+    "BusType": "PQ",
     "Angle": 0,
     "Voltage": 1.0,
     "VoltageMin": 0.95,
@@ -570,6 +620,26 @@
     "BaseVoltage": 138.0
   },
   {
+    "BusNumber": 63,
+    "BusName": "Bus63",
+    "BusType": "PQ",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
+    "BusNumber": 64,
+    "BusName": "Bus64",
+    "BusType": "PQ",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
     "BusNumber": 65,
     "BusName": "Bus65",
     "BusType": "PV",
@@ -600,6 +670,16 @@
     "BaseVoltage": 138.0
   },
   {
+    "BusNumber": 68,
+    "BusName": "Bus68",
+    "BusType": "PQ",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
     "BusNumber": 69,
     "BusName": "Bus69",
     "BusType": "PV",
@@ -613,6 +693,16 @@
     "BusNumber": 70,
     "BusName": "Bus70",
     "BusType": "PV",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
+    "BusNumber": 71,
+    "BusName": "Bus71",
+    "BusType": "PQ",
     "Angle": 0,
     "Voltage": 1.0,
     "VoltageMin": 0.95,
@@ -703,6 +793,16 @@
     "BusNumber": 80,
     "BusName": "Bus80",
     "BusType": "PV",
+    "Angle": 0,
+    "Voltage": 1.0,
+    "VoltageMin": 0.95,
+    "VoltageMax": 1.05,
+    "BaseVoltage": 138.0
+  },
+  {
+    "BusNumber": 81,
+    "BusName": "Bus81",
+    "BusType": "PQ",
     "Angle": 0,
     "Voltage": 1.0,
     "VoltageMin": 0.95,

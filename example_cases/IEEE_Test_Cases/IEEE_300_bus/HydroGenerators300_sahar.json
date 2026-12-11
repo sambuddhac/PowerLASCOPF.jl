@@ -117,8 +117,8 @@
     "PumpEfficiency": null
   },
   {
-    "GeneratorName": "HydroDispatch_Bus68",
-    "BusNumber": 68,
+    "GeneratorName": "HydroDispatch_Bus81",
+    "BusNumber": 81,
     "GeneratorType": "HydroDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -156,8 +156,8 @@
     "PumpEfficiency": null
   },
   {
-    "GeneratorName": "HydroDispatch_Bus95",
-    "BusNumber": 95,
+    "GeneratorName": "HydroDispatch_Bus116",
+    "BusNumber": 116,
     "GeneratorType": "HydroDispatch",
     "Available": true,
     "ActivePower": 0.0,
@@ -390,8 +390,8 @@
     "PumpEfficiency": null
   },
   {
-    "GeneratorName": "HydroEnergyReservoir_Bus30",
-    "BusNumber": 30,
+    "GeneratorName": "HydroEnergyReservoir_Bus36",
+    "BusNumber": 36,
     "GeneratorType": "HydroEnergyReservoir",
     "Available": true,
     "ActivePower": 0.0,
@@ -468,8 +468,8 @@
     "PumpEfficiency": null
   },
   {
-    "GeneratorName": "HydroEnergyReservoir_Bus82",
-    "BusNumber": 82,
+    "GeneratorName": "HydroEnergyReservoir_Bus100",
+    "BusNumber": 100,
     "GeneratorType": "HydroEnergyReservoir",
     "Available": true,
     "ActivePower": 0.0,
@@ -741,8 +741,8 @@
     "PumpEfficiency": null
   },
   {
-    "GeneratorName": "HydroEnergyReservoir_Bus275",
-    "BusNumber": 275,
+    "GeneratorName": "HydroEnergyReservoir_Bus9022",
+    "BusNumber": 9022,
     "GeneratorType": "HydroEnergyReservoir",
     "Available": true,
     "ActivePower": 0.0,
@@ -780,8 +780,8 @@
     "PumpEfficiency": null
   },
   {
-    "GeneratorName": "HydroPumpedStorage_Bus50",
-    "BusNumber": 50,
+    "GeneratorName": "HydroPumpedStorage_Bus58",
+    "BusNumber": 58,
     "GeneratorType": "HydroPumpedStorage",
     "Available": true,
     "ActivePower": 0.0,
@@ -936,8 +936,8 @@
     "PumpEfficiency": 0.95
   },
   {
-    "GeneratorName": "HydroPumpedStorage_Bus280",
-    "BusNumber": 280,
+    "GeneratorName": "HydroPumpedStorage_Bus9031",
+    "BusNumber": 9031,
     "GeneratorType": "HydroPumpedStorage",
     "Available": true,
     "ActivePower": 0.0,

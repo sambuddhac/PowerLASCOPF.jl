@@ -72,6 +72,13 @@ Random.seed!(123)
 const PSY = PowerSystems
 const IS = InfrastructureSystems
 
+# PowerSystems 4 renamed HVDCLine to TwoTerminalHVDCLine (same positional fields).
+const PSY_HVDC_LINE = isdefined(PSY, :HVDCLine) ? getfield(PSY, :HVDCLine) : PSY.TwoTerminalHVDCLine
+
+# A number from a CSV/JSON cell; a blank or absent cell gives `default`.
+_cell(x, default::Float64) =
+    (x === missing || x === nothing || (x isa AbstractString && isempty(strip(x)))) ? default : Float64(x)
+
 # ============================================================================
 # SECTION 1: LOGGING SETUP
 # WHY: Track execution flow, debug issues, maintain audit trail
@@ -408,7 +415,7 @@ function read_branches_data(data_path::String, file_format::String="CSV")
                     # HVDC Line parameters:
                     # - Active/Reactive power limits (different from AC)
                     # - Loss model: l0 + l1*power (linear approximation)
-                    hvdc_line = PSY.HVDCLine(
+                    hvdc_line = PSY_HVDC_LINE(
                         row.LineName,
                         true,
                         0.0,
@@ -446,7 +453,7 @@ function read_branches_data(data_path::String, file_format::String="CSV")
                     )
                     push!(branches, line)
                 elseif branch["LineType"] == "HVDC"
-                    hvdc_line = PSY.HVDCLine(
+                    hvdc_line = PSY_HVDC_LINE(
                         branch["LineName"],
                         true,
                         0.0,
@@ -1742,16 +1749,16 @@ function powerlascopf_branches_from_csv!(
             push!(transmission_lines, trans_line)
 
         elseif line_type == "HVDC"
-            branch = PSY.HVDCLine(
+            branch = PSY_HVDC_LINE(
                 String(row.LineName),
                 true,
                 0.0,
                 Arc(from = from_bus, to = to_bus),
-                (min = Float64(row.ActivePowerLimit_min),  max = Float64(row.ActivePowerLimit_max)),
-                (min = Float64(row.ReactivePower_from_min), max = Float64(row.ReactivePower_from_max)),
-                (min = Float64(row.ReactivePower_to_min),  max = Float64(row.ReactivePower_to_max)),
-                (min = Float64(row.ReactivePower_to_min),  max = Float64(row.ReactivePower_to_max)),
-                (l0  = Float64(row.LossCoefficient_l0),   l1  = Float64(row.LossCoefficient_l1))
+                (min = _cell(row.ActivePowerLimit_min, 0.0),  max = _cell(row.ActivePowerLimit_max, 0.0)),
+                (min = _cell(row.ActivePowerLimit_min, 0.0),  max = _cell(row.ActivePowerLimit_max, 0.0)),
+                (min = _cell(row.ReactivePower_from_min, 0.0), max = _cell(row.ReactivePower_from_max, 0.0)),
+                (min = _cell(row.ReactivePower_to_min, 0.0),  max = _cell(row.ReactivePower_to_max, 0.0)),
+                (l0  = _cell(row.LossCoefficient_l0, 0.0),   l1  = _cell(row.LossCoefficient_l1, 0.0))
             )
 
             solver_base = PowerLASCOPF.LineSolverBase(
@@ -1765,7 +1772,7 @@ function powerlascopf_branches_from_csv!(
                 cont_count    = 1
             )
 
-            trans_line = PowerLASCOPF.transmissionLine{PSY.HVDCLine}(
+            trans_line = PowerLASCOPF.transmissionLine{PSY_HVDC_LINE}(
                 transl_type       = branch,
                 solver_line_base  = solver_base,
                 transl_id         = i,
@@ -1900,14 +1907,14 @@ function powerlascopf_branches_from_json!(
             push!(transmission_lines, trans_line)
 
         elseif line_type == "HVDC"
-            branch = PSY.HVDCLine(
+            branch = PSY_HVDC_LINE(
                 String(row["LineName"]),
                 true,
                 0.0,
                 Arc(from = from_bus, to = to_bus),
                 (min = Float64(row["ActivePowerLimit_min"]),  max = Float64(row["ActivePowerLimit_max"])),
+                (min = Float64(row["ActivePowerLimit_min"]),  max = Float64(row["ActivePowerLimit_max"])),
                 (min = Float64(row["ReactivePower_from_min"]), max = Float64(row["ReactivePower_from_max"])),
-                (min = Float64(row["ReactivePower_to_min"]),  max = Float64(row["ReactivePower_to_max"])),
                 (min = Float64(row["ReactivePower_to_min"]),  max = Float64(row["ReactivePower_to_max"])),
                 (l0  = Float64(row["LossCoefficient_l0"]),   l1  = Float64(row["LossCoefficient_l1"])))
 
@@ -1922,7 +1929,7 @@ function powerlascopf_branches_from_json!(
                 cont_count    = 1
             )
 
-            trans_line = PowerLASCOPF.transmissionLine{PSY.HVDCLine}(
+            trans_line = PowerLASCOPF.transmissionLine{PSY_HVDC_LINE}(
                 transl_type       = branch,
                 solver_line_base  = solver_base,
                 transl_id         = i,
@@ -2107,7 +2114,7 @@ function _make_gen_interval(cont_count::Int)
         Pg_nu        = 0.0,
         Pg_nu_inner  = 0.0,
         Pg_prev_nu   = 0.0,
-        Pg_next_nu   = 0.0,
+        # Pg_next_nu   = 0.0,  # Not a field of this interval type (it uses the scalar Pg_next); passing it caused a MethodError
         Pg_next      = 0.0,
         select_zero  = 0
     )
@@ -2134,7 +2141,7 @@ function _make_gen_interval(cont_count::Int)
         Pg_nu        = 0.0,
         Pg_nu_inner  = 0.0,
         Pg_prev_nu   = 0.0,
-        Pg_next_nu   = 0.0,
+        # Pg_next_nu   = 0.0,  # Not a field of this interval type (it uses the scalar Pg_next); passing it caused a MethodError
         Pg_next      = 0.0,
         select_zero  = 0
     )
@@ -2501,11 +2508,13 @@ function powerlascopf_hydro_generators_from_csv!(
         ramp_limits = (ramp_up !== nothing && ramp_down !== nothing) ?
                       (up = ramp_up, down = ramp_down) : nothing
 
+        # Hydro burns no fuel: the SAHAR files give FuelCost = 0, and a FuelCurve would make
+        # VariableCost × 0 = free energy.  Use a CostCurve (\$/MWh) then, as for renewables.
+        hydro_fuel = "FuelCost" in cols ? _cell(row.FuelCost, 0.0) : 0.0
         hydro_cost = PSY.HydroGenerationCost(
-            variable = IS.FuelCurve(
-                value_curve = IS.LinearCurve(Float64(row.VariableCost)),
-                fuel_cost = Float64(row.FuelCost)
-            ),
+            variable = hydro_fuel > 0 ?
+                IS.FuelCurve(value_curve = IS.LinearCurve(Float64(row.VariableCost)), fuel_cost = hydro_fuel) :
+                IS.CostCurve(IS.LinearCurve(Float64(row.VariableCost))),
             fixed = Float64(row.FixedCost)
         )
 
@@ -3119,7 +3128,7 @@ function powerlascopf_from_psy_system!(
             PowerLASCOPF.add_transmission_line!(system, trans_line)
             push!(transmission_lines, trans_line)
 
-        elseif branch isa PSY.HVDCLine
+        elseif branch isa PSY_HVDC_LINE
             solver_base = PowerLASCOPF.LineSolverBase(
                 lambda_txr    = [0.0],
                 interval_type = PowerLASCOPF.LineBaseInterval(),
@@ -3130,7 +3139,7 @@ function powerlascopf_from_psy_system!(
                 RND_int       = 1,
                 cont_count    = 1
             )
-            trans_line = PowerLASCOPF.transmissionLine{PSY.HVDCLine}(
+            trans_line = PowerLASCOPF.transmissionLine{PSY_HVDC_LINE}(
                 transl_type       = branch,
                 solver_line_base  = solver_base,
                 transl_id         = i,
