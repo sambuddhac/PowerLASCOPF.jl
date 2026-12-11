@@ -38,3 +38,5 @@ visualization/media/
 visualization/multi_object_visualization/media/
 
 src/solvers/network_solvers/*
+src/solvers/network_solvers/Types.jl
+src/solvers/network_solvers/Parsing.jl
